@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniz İzol | Web siteleri</title>
+<meta name="description" content="Kafeler, klinikler, kuaförler ve küçük işletmeler için web siteleri. Tasarımdan yayına kadar Deniz İzol.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E3CFF'/%3E%3Ctext x='32' y='46' font-family='Arial Black,Arial' font-weight='900' font-size='34' fill='%23FFE600' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --white: #FFFFFF;
+    --blue: #1E3CFF;
+    --yellow: #FFE600;
+    --lilac: #D4CCFF;
+    --soft: #D9DEFF;
+    --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    --body: "Geist", system-ui, sans-serif;
+    --gutter: 20px;
+  }
+  @media (min-width: 700px) { :root { --gutter: 40px; } }
+  @media (min-width: 1200px) { :root { --gutter: 56px; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--blue); color: var(--white); font-family: var(--body); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  html[data-lang="tr"] [lang="en"]:not(html) { display: none !important; }
+  html[data-lang="en"] [lang="tr"]:not(html) { display: none !important; }
+
+  /* ---------- intro: one word per colour ---------- */
+  .intro {
+    position: fixed; inset: 0; z-index: 50;
+    display: grid; place-items: center;
+    background: var(--black); color: var(--white);
+    transition: transform .7s cubic-bezier(.76, 0, .24, 1);
+  }
+  .intro.done { transform: translateY(-100%); }
+  .intro.gone { display: none; }
+  .intro-word {
+    font-family: var(--display); font-weight: 900; text-transform: none;
+    font-size: clamp(88px, 22vw, 300px); line-height: .86; letter-spacing: -0.01em;
+    display: flex; overflow: hidden; padding: 0.2em 0 0.08em;
+  }
+  .intro-word span { display: block; transform: translateY(105%); transition: transform .42s cubic-bezier(.2, .8, .2, 1); }
+  .intro-word.in span { transform: translateY(0); }
+  .intro-word.out span { transform: translateY(-105%); transition-duration: .3s; transition-timing-function: cubic-bezier(.6, 0, .8, .2); }
+  .skip {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    font: 500 14px/1.4 var(--body); color: inherit; background: none; border: 0; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 4px; opacity: .75; padding: 10px 14px;
+  }
+  .skip:hover { opacity: 1; }
+
+  /* ---------- header ---------- */
+  .top { display: flex; align-items: center; gap: 28px; padding: 22px var(--gutter); position: relative; z-index: 2; }
+  .brand { font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: .01em; text-decoration: none; margin-right: auto; line-height: 1; }
+  .nav { display: flex; gap: 28px; }
+  .nav a { text-decoration: none; font-weight: 500; font-size: 16px; color: var(--soft); }
+  .nav a:hover { color: var(--white); }
+  .langs { display: flex; border: 1.5px solid rgba(255,255,255,.5); border-radius: 999px; padding: 3px; }
+  .langs button { font: 600 13px/1.4 var(--body); color: var(--white); background: none; border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--white); color: var(--blue); }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .hero-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 2vh var(--gutter) 3vh; }
+  .headline { font-family: var(--display); font-weight: 900; line-height: .84; letter-spacing: -0.005em; margin: 0; font-size: min(17vw, 21vh); }
+  /* the mask is taller than the line so Turkish dots and umlauts (İ, Ö, Ü) are not cut off */
+  .line { display: block; overflow: hidden; padding: .16em 0 .04em; margin: -.16em 0 -.04em; }
+  .line > span { display: block; transform: translateY(115%); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .ready .line > span { transform: translateY(0); }
+  .ready .line:nth-child(2) > span { transition-delay: .09s; }
+  .ready .line:nth-child(3) > span { transition-delay: .18s; }
+  .line.tag { margin-top: -.02em; font-size: .7em; }
+  .line.tag > span { display: inline-block; white-space: nowrap; background: var(--yellow); color: var(--black); padding: .06em .16em 0; }
+
+  .sub { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px 48px; margin-top: clamp(20px, 3vh, 40px); }
+  .lede { max-width: 31em; margin: 0; color: var(--soft); font-size: clamp(17px, 1.5vw, 20px); opacity: 0; transform: translateY(14px); transition: opacity .6s ease .45s, transform .6s ease .45s; }
+  .lede strong { color: var(--white); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; opacity: 0; transform: translateY(14px); transition: opacity .6s ease .55s, transform .6s ease .55s; }
+  .ready .lede, .ready .actions { opacity: 1; transform: none; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 17px/1.4 var(--body); text-decoration: none; padding: 16px 26px; border-radius: 999px; border: 2px solid var(--white); }
+  .btn-main { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+  .btn-main:hover { background: var(--white); border-color: var(--white); }
+  .btn-alt:hover { background: var(--white); color: var(--blue); }
+
+  /* ---------- sector ticker ---------- */
+  .ticker { background: var(--black); color: var(--white); overflow: hidden; white-space: nowrap; border-top: 2px solid var(--black); }
+  .ticker-track { display: inline-flex; animation: tick 38s linear infinite; }
+  .ticker span { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3vw, 40px); padding: 12px 0; letter-spacing: .02em; }
+  .ticker span::after { content: "✳"; color: var(--yellow); margin: 0 .6em; font-size: .7em; vertical-align: .12em; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* ---------- work ---------- */
+  .work { background: var(--lilac); color: var(--black); }
+  .wrap { padding-left: var(--gutter); padding-right: var(--gutter); max-width: 1600px; margin: 0 auto; }
+  .work-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; padding-top: 88px; padding-bottom: 56px; }
+  @media (min-width: 900px) { .work-head { padding-top: 128px; padding-bottom: 88px; } }
+  .big { font-family: var(--display); font-weight: 900; line-height: .86; margin: 0; letter-spacing: -0.005em; }
+  .work-head .big { font-size: clamp(64px, 11vw, 190px); }
+  .work-head p { margin: 0; font-size: clamp(17px, 1.4vw, 20px); max-width: 26em; color: #26214a; }
+
+  .case { border-top: 2px solid currentColor; padding-top: 32px; padding-bottom: 88px; }
+  @media (min-width: 900px) { .case { padding-bottom: 128px; } }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(20px, 3vh, 32px); padding: 0; list-style: none; }
+  .tags li { font: 500 14px/1.4 var(--body); border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 14px; }
+  .tags li.live { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+  .case-title { font-size: clamp(52px, 8.4vw, 150px); max-width: 17ch; }
+  .case-name { font: 600 18px/1.4 var(--body); margin: 18px 0 0; }
+
+  .case-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 32px 64px; margin-top: clamp(32px, 5vh, 56px); align-items: start; }
+  .story p { margin: 0 0 18px; font-size: clamp(17px, 1.3vw, 19px); max-width: 30em; }
+  .story p.first { font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4; font-weight: 500; }
+  .story .go { display: inline-flex; gap: 8px; font-weight: 600; font-size: 18px; margin-top: 8px; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .story .note { display: inline-block; font: 600 15px/1.4 var(--body); background: var(--yellow); color: var(--black); padding: 8px 16px; border-radius: 999px; margin-top: 8px; }
+
+  .shot { position: relative; border-radius: 14px; overflow: hidden; background: #eee; box-shadow: 0 30px 70px -40px rgba(0,0,0,.5); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .hero-shot { position: relative; padding-right: 8%; padding-bottom: 6%; }
+  .hero-shot .phone { position: absolute; right: 0; bottom: 0; width: 22%; border: 5px solid var(--black); border-radius: 24px; overflow: hidden; background: var(--black); box-shadow: 0 24px 50px -24px rgba(0,0,0,.6); }
+  .hero-shot .phone img { display: block; width: 100%; aspect-ratio: 9 / 18; object-fit: cover; object-position: top; }
+
+  /* horizontal strips of screens */
+  .strip { display: flex; scroll-padding-inline: var(--gutter); gap: clamp(14px, 2vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 18px; margin: clamp(32px, 5vh, 56px) calc(-1 * var(--gutter)) 0; scrollbar-width: thin; }
+  .strip figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
+  .strip .screen { width: clamp(280px, 38vw, 620px); }
+  .strip figcaption { font: 500 15px/1.4 var(--body); margin-top: 12px; display: flex; gap: 10px; align-items: baseline; }
+  .strip figcaption b { font-family: var(--display); font-weight: 900; font-size: 22px; }
+  .hint { font: 500 14px/1.4 var(--body); opacity: .6; margin: 10px 0 0; }
+
+  /* slideshow studio sits on black */
+  .case.dark { background: var(--black); color: var(--white); border-top: 0; box-shadow: 0 0 0 100vmax var(--black); clip-path: inset(0 -100vmax); padding-top: 88px; }
+  .case.dark .story p { color: #e9e9e9; }
+  .case.dark .shot { background: #222; }
+  .slides { display: flex; scroll-padding-inline: var(--gutter); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 18px; margin: 18px calc(-1 * var(--gutter)) 0; }
+  .slides img { flex: 0 0 auto; width: clamp(150px, 15vw, 230px); aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; scroll-snap-align: start; }
+  .slides-cap { margin: clamp(40px, 6vh, 72px) 0 0; font-size: clamp(17px, 1.3vw, 19px); max-width: 40em; }
+  .slides-cap q { font-weight: 600; }
+
+  /* ---------- about + services (yellow) ---------- */
+  .about { background: var(--yellow); color: var(--black); padding: 88px 0; }
+  @media (min-width: 900px) { .about { padding: 136px 0 120px; } }
+  .about-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; }
+  .about .big { font-size: clamp(64px, 10vw, 180px); line-height: .96; }
+  .about-text p { margin: 0 0 18px; font-size: clamp(18px, 1.45vw, 21px); max-width: 28em; }
+  .about-text p:first-child { font-size: clamp(21px, 1.9vw, 27px); line-height: 1.38; font-weight: 500; }
+
+  .offer { margin-top: 96px; }
+  @media (min-width: 900px) { .offer { margin-top: 140px; } }
+  .offer .big { font-size: clamp(48px, 6.6vw, 120px); line-height: .96; }
+  .rows { list-style: none; padding: 0; margin: 36px 0 0; border-top: 2px solid var(--black); }
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 8px 40px; align-items: baseline; padding: 26px 0; border-bottom: 2px solid var(--black); }
+  .rows strong { font-family: var(--display); font-weight: 900; font-size: clamp(32px, 3.4vw, 54px); line-height: 1; text-transform: uppercase; }
+  .rows li > span { font-size: clamp(17px, 1.3vw, 19px); max-width: 30em; }
+  .rows small { font: 600 15px/1.4 var(--body); white-space: nowrap; }
+  .always { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .always li { font: 600 15px/1.4 var(--body); background: var(--black); color: var(--yellow); padding: 9px 16px; border-radius: 999px; }
+
+  .steps { list-style: none; padding: 0; margin: 96px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 2px solid var(--black); padding-top: 20px; }
+  .steps li::before { content: counter(s); display: block; font-family: var(--display); font-weight: 900; font-size: clamp(72px, 7vw, 120px); line-height: .9; }
+  .steps strong { display: block; font-size: 22px; margin: 14px 0 6px; }
+  .steps li > span { font-size: 17px; }
+
+  /* ---------- contact (blue) ---------- */
+  .contact { background: var(--blue); color: var(--white); padding: 96px 0 72px; }
+  @media (min-width: 900px) { .contact { padding: 140px 0 96px; } }
+  .contact .big { font-size: clamp(72px, 14vw, 250px); line-height: .96; }
+  .contact p { margin: 28px 0 0; font-size: clamp(18px, 1.5vw, 21px); max-width: 30em; color: var(--soft); }
+  .mail { display: inline-block; margin-top: 36px; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 8.4vw, 112px); line-height: 1; text-decoration: none; background: var(--yellow); color: var(--black); padding: .12em .2em .06em; overflow-wrap: anywhere; max-width: 100%; }
+  @media (min-width: 900px) { .mail { font-size: clamp(34px, 6.2vw, 112px); } }
+  .mail:hover { background: var(--white); }
+  .foot { background: var(--black); color: #bdbdbd; font-size: 15px; padding: 26px 0 32px; }
+  .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
+  .foot a { color: var(--white); }
+
+  @media (max-width: 900px) {
+    .about-top { grid-template-columns: minmax(0, 1fr); }
+    .rows li { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); margin-top: 72px; }
+  }
+
+  /* reveal on scroll: lines rise, images unveil */
+  .js .rv .line > span { transform: translateY(115%); }
+  .js .rv.in .line > span { transform: translateY(0); }
+  .js .rv.in .line:nth-child(2) > span { transition-delay: .08s; }
+  .js .rv.in .line:nth-child(3) > span { transition-delay: .16s; }
+  .js .unveil { clip-path: inset(100% 0 0 0); transition: clip-path 1s cubic-bezier(.2, .8, .2, 1); }
+  .js .unveil.in { clip-path: inset(0 0 0 0); }
+
+  @media (max-width: 900px) {
+    .work-head, .case-body { grid-template-columns: minmax(0, 1fr); }
+    .case-body .story { order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .rv .line > span { transform: none; }
+    .js .unveil { clip-path: none; transition: none; }
+  }
+
+  @media (max-width: 760px) {
+    .nav { display: none; }
+    .headline { font-size: 16vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line > span, .lede, .actions { transform: none !important; opacity: 1 !important; transition: none !important; }
+    .ticker-track { animation: none; }
+    .intro { display: none; }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-word" id="word"></div>
+  <button class="skip" id="skip" type="button" tabindex="-1"><span lang="tr">Girişi geç</span><span lang="en">Skip intro</span></button>
+</div>
+
+<div class="hero" id="hero">
+  <header class="top">
+    <a class="brand" href="#">DENİZ İZOL</a>
+    <nav class="nav" aria-label="Sayfa">
+      <a href="#isler"><span lang="tr">İşler</span><span lang="en">Work</span></a>
+      <a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a>
+      <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Dil / Language">
+      <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero-main">
+    <h1 class="headline">
+      <span lang="tr"><span class="line"><span>HEPSİNİN BİR</span></span><span class="line"><span>SİTESİ OLMALI.</span></span><span class="line tag"><span>BEN YAPIYORUM.</span></span></span>
+      <span lang="en"><span class="line"><span>THEY ALL</span></span><span class="line"><span>NEED A WEBSITE.</span></span><span class="line tag"><span>I BUILD THEM.</span></span></span>
+    </h1>
+
+    <div class="sub">
+      <p class="lede">
+        <span lang="tr">Kafeler, klinikler, kuaförler ve küçük işletmeler için hızlı açılan, telefonda düzgün görünen siteler tasarlıyor ve kodluyorum. <strong>Tasarımdan yayına kadar tek muhatabınız benim.</strong></span>
+        <span lang="en">I design and code fast websites that look right on phones, for cafés, clinics, salons and small businesses. <strong>From first sketch to launch, you deal with one person: me.</strong></span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-main" href="mailto:vistalabs.dev@gmail.com"><span lang="tr">Bana yazın</span><span lang="en">Write to me</span></a>
+        <a class="btn btn-alt" href="#isler"><span lang="tr">İşlerime bakın</span><span lang="en">See my work</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+</div>
+
+<main>
+  <section class="work" id="isler">
+    <div class="wrap">
+      <div class="work-head">
+        <h2 class="big rv">
+          <span lang="tr"><span class="line"><span>İKİ ÜRÜN,</span></span><span class="line"><span>SIFIRDAN.</span></span></span>
+          <span lang="en"><span class="line"><span>TWO PRODUCTS,</span></span><span class="line"><span>FROM SCRATCH.</span></span></span>
+        </h2>
+        <p>
+          <span lang="tr">Fikirden yayına kadar tek başıma tasarlayıp kodladığım iki proje. Biri yayında ve kullanılıyor, öbürü yayına hazırlanıyor.</span>
+          <span lang="en">Two projects I designed and coded on my own, from idea to launch. One is live and in use, the other is about to launch.</span>
+        </p>
+      </div>
+
+      <!-- Psikoloji Vakti -->
+      <article class="case">
+        <ul class="tags">
+          <li class="live"><span lang="tr">Yayında</span><span lang="en">Live</span></li>
+          <li><span lang="tr">Rehber sitesi ve üyelik sistemi</span><span lang="en">Directory site and memberships</span></li>
+          <li>Next.js</li>
+          <li>Supabase</li>
+        </ul>
+        <h3 class="big case-title rv">
+          <span lang="tr"><span class="line"><span>PSİKOLOĞUNU SEÇ,</span></span><span class="line"><span>ARACISIZ ULAŞ.</span></span></span>
+          <span lang="en"><span class="line"><span>PICK YOUR</span></span><span class="line"><span>PSYCHOLOGIST.</span></span><span class="line"><span>CALL THEM DIRECTLY.</span></span></span>
+        </h3>
+        <p class="case-name">Psikoloji Vakti</p>
+
+        <div class="case-body">
+          <div class="hero-shot unveil">
+            <div class="shot"><img src="img/psikolojivakti-desk.jpg" width="1600" height="1000" loading="lazy" alt="Psikoloji Vakti ana sayfası"></div>
+            <div class="phone"><img src="img/pv-bul-mob.jpg" width="520" height="1125" loading="lazy" alt="Psikolog bulma adımları telefonda"></div>
+          </div>
+          <div class="story">
+            <p class="first">
+              <span lang="tr">Unvanı belgeyle kontrol edilmiş psikologların rehberi. Danışan psikoloğunu kendisi seçiyor, aracı olmadan WhatsApp'tan ya da telefonla ulaşıyor.</span>
+              <span lang="en">A directory of psychologists whose credentials are checked against documents. Clients choose their psychologist and reach them on WhatsApp or by phone, with no one in between.</span>
+            </p>
+            <p>
+              <span lang="tr">Tasarımı, kodu ve sunucuyu ben kurdum: birkaç soruyla psikolog bulma, unvanı belgeyle kontrol eden başvuru sistemi, psikologlar için aylık üyelik ve e-posta bildirimleri.</span>
+              <span lang="en">I built the design, the code and the server: a short questionnaire to find a psychologist, an application flow that checks titles against documents, monthly memberships for psychologists, and email notifications.</span>
+            </p>
+            <p>
+              <span lang="tr">Sağlık tanıtım yönetmeliğine uygun: fiyat, yorum, puan ve parayla öne çıkma yok.</span>
+              <span lang="en">It follows Turkish health advertising rules: no prices, reviews, ratings or paid placement.</span>
+            </p>
+            <a class="go" href="https://psikolojivakti.com" target="_blank" rel="noopener"><span lang="tr">psikolojivakti.com'u açın</span><span lang="en">Open psikolojivakti.com</span></a>
+          </div>
+        </div>
+
+        <div class="strip" tabindex="0" aria-label="Psikoloji Vakti ekranları">
+          <figure class="screen"><div class="shot"><img src="img/pv-bul.jpg" width="1600" height="1000" loading="lazy" alt=""></div><figcaption><span lang="tr">Birkaç soruyla psikolog bulma</span><span lang="en">Find a psychologist in a few questions</span></figcaption></figure>
+          <figure class="screen"><div class="shot"><img src="img/pv-icin.jpg" width="1600" height="1000" loading="lazy" alt=""></div><figcaption><span lang="tr">Psikologların başvuru sayfası</span><span lang="en">Sign-up page for psychologists</span></figcaption></figure>
+          <figure class="screen"><div class="shot"><img src="img/pv-rehber.jpg" width="1600" height="1000" loading="lazy" alt=""></div><figcaption><span lang="tr">Danışanlar için rehber yazıları</span><span lang="en">Guides for clients</span></figcaption></figure>
+        </div>
+        <p class="hint"><span lang="tr">Yana kaydırın</span><span lang="en">Scroll sideways</span></p>
+      </article>
+
+      <!-- Slideshow Studio -->
+      <article class="case dark">
+        <ul class="tags">
+          <li><span lang="tr">Yapay zeka aracı</span><span lang="en">AI tool</span></li>
+          <li><span lang="tr">Hesap ve abonelik</span><span lang="en">Accounts and subscriptions</span></li>
+          <li>Next.js</li>
+          <li>Claude API</li>
+        </ul>
+        <h3 class="big case-title rv">
+          <span lang="tr"><span class="line"><span>LİNKİ YAPIŞTIR,</span></span><span class="line"><span>SLAYTLAR HAZIR.</span></span></span>
+          <span lang="en"><span class="line"><span>PASTE THE LINK.</span></span><span class="line"><span>SLIDES ARE READY.</span></span></span>
+        </h3>
+        <p class="case-name">Slideshow Studio</p>
+
+        <div class="case-body">
+          <div class="shot unveil"><img src="img/studio-show-calm.jpg" width="1600" height="1000" loading="lazy" alt="Slideshow Studio: hazır slayt gösterisi"></div>
+          <div class="story">
+            <p class="first">
+              <span lang="tr">Uygulamasını TikTok ve Instagram'da tanıtmak isteyenler için. App Store, Google Play ya da site linkini bir kez yapıştırıyorsunuz, gerisini araç yapıyor.</span>
+              <span lang="en">For people who promote their app on TikTok and Instagram. You paste an App Store, Google Play or website link once, and the tool does the rest.</span>
+            </p>
+            <p>
+              <span lang="tr">Uygulamayı tanıyor, üç hook öneriyor ve seçtiğiniz hook'la 6–8 slaytlık bir gösteri hazırlıyor. Yapay zeka metni yazdıktan sonra her slaytı kontrol ediyor; taşan ya da okunmayan yazı kullanıcıya ulaşmadan düzeltiliyor.</span>
+              <span lang="en">It learns the app, suggests three hooks and builds a 6–8 slide show from the one you pick. After the AI writes the copy, every slide is checked; overflowing or unreadable text is fixed before the user sees it.</span>
+            </p>
+            <span class="note"><span lang="tr">Yayına hazırlanıyor</span><span lang="en">Launching soon</span></span>
+          </div>
+        </div>
+
+        <div class="strip" tabindex="0" aria-label="Slideshow Studio ekranları">
+          <figure class="screen"><div class="shot"><img src="img/studio-new.jpg" width="1600" height="1000" loading="lazy" alt=""></div><figcaption><b>1</b><span lang="tr">Uygulamanın linki eklenir</span><span lang="en">Add the app's link</span></figcaption></figure>
+          <figure class="screen"><div class="shot"><img src="img/studio-app.jpg" width="1600" height="1000" loading="lazy" alt=""></div><figcaption><b>2</b><span lang="tr">Uygulama bir kez tanınır, slayt dili ve formatı seçilir</span><span lang="en">The app is learned once; pick slide language and format</span></figcaption></figure>
+          <figure class="screen"><div class="shot"><img src="img/studio-show-calm.jpg" width="1600" height="1000" loading="lazy" alt=""></div><figcaption><b>3</b><span lang="tr">Slaytlar hazır, ZIP olarak indirilir</span><span lang="en">Slides are ready to download as a ZIP</span></figcaption></figure>
+          <figure class="screen"><div class="shot"><img src="img/studio-library.jpg" width="1600" height="1000" loading="lazy" alt=""></div><figcaption><b>4</b><span lang="tr">Bütün gösteriler tek listede</span><span lang="en">Every slideshow in one list</span></figcaption></figure>
+        </div>
+
+        <p class="slides-cap">
+          <span lang="tr">Aracın Calm uygulaması için ürettiği 8 slayt. Seçilen hook: <q>Yatağa girince beynin mi açılıyor?</q></span>
+          <span lang="en">Eight slides the tool made for the Calm app, in Turkish. The chosen hook translates to <q>Does your brain switch on the moment you get into bed?</q></span>
+        </p>
+        <div class="slides" tabindex="0" aria-label="Üretilen slaytlar">
+          <img src="img/slides/calm-1.jpg" width="420" height="747" loading="lazy" alt="Slayt 1">
+          <img src="img/slides/calm-2.jpg" width="420" height="747" loading="lazy" alt="Slayt 2">
+          <img src="img/slides/calm-3.jpg" width="420" height="747" loading="lazy" alt="Slayt 3">
+          <img src="img/slides/calm-4.jpg" width="420" height="747" loading="lazy" alt="Slayt 4">
+          <img src="img/slides/calm-5.jpg" width="420" height="747" loading="lazy" alt="Slayt 5">
+          <img src="img/slides/calm-6.jpg" width="420" height="747" loading="lazy" alt="Slayt 6">
+          <img src="img/slides/calm-7.jpg" width="420" height="747" loading="lazy" alt="Slayt 7">
+          <img src="img/slides/calm-8.jpg" width="420" height="747" loading="lazy" alt="Slayt 8">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="hakkimda">
+    <div class="wrap">
+      <div class="about-top">
+        <h2 class="big rv">
+          <span lang="tr"><span class="line"><span>MERHABA,</span></span><span class="line"><span>BEN DENİZ.</span></span></span>
+          <span lang="en"><span class="line"><span>HI,</span></span><span class="line"><span>I'M DENIZ.</span></span></span>
+        </h2>
+        <div class="about-text">
+          <p>
+            <span lang="tr">Web siteleri ve uygulamalar tasarlıyor, kodluyorum. Psikoloji Vakti'yi fikirden yayına tek başıma çıkardım: tasarımı, yazılımı ve sunucusu dahil.</span>
+            <span lang="en">I design and code websites and apps. I took Psikoloji Vakti from idea to launch on my own, including its design, code and server.</span>
+          </p>
+          <p>
+            <span lang="tr">Bir işletmeye site yaparken önce şunu soruyorum: Siteye giren kişi ne yapmalı? Arasın mı, randevu mu alsın, menüye mi baksın? Sayfanın geri kalanı bu cevaba göre şekilleniyor.</span>
+            <span lang="en">When I build a site for a business, I start with one question: what should a visitor do? Call, book, check the menu? The rest of the page follows the answer.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="offer">
+        <h2 class="big rv">
+          <span lang="tr"><span class="line"><span>TEK SAYFADAN</span></span><span class="line"><span>UYGULAMAYA.</span></span></span>
+          <span lang="en"><span class="line"><span>FROM ONE PAGE</span></span><span class="line"><span>TO A FULL APP.</span></span></span>
+        </h2>
+        <ul class="rows">
+          <li>
+            <strong><span lang="tr">Tanıtım sitesi</span><span lang="en">Business site</span></strong>
+            <span><span lang="tr">Kafe, klinik, kuaför gibi işletmeler için tek sayfa. Çalışma saatleri, harita ve WhatsApp butonuyla.</span><span lang="en">One page for cafés, clinics, salons and other local businesses, with opening hours, a map and a WhatsApp button.</span></span>
+            <small><span lang="tr">1–2 hafta</span><span lang="en">1–2 weeks</span></small>
+          </li>
+          <li>
+            <strong><span lang="tr">Kurumsal site</span><span lang="en">Company site</span></strong>
+            <span><span lang="tr">Hizmetler, ekip, blog ve iletişim formu olan, kendiniz güncelleyebileceğiniz çok sayfalı site.</span><span lang="en">A multi-page site with services, team, blog and a contact form that you can update yourself.</span></span>
+            <small><span lang="tr">2–4 hafta</span><span lang="en">2–4 weeks</span></small>
+          </li>
+          <li>
+            <strong><span lang="tr">Web uygulaması</span><span lang="en">Web app</span></strong>
+            <span><span lang="tr">Üyelik, ödeme, randevu ya da yönetim paneli gereken projeler. Psikoloji Vakti gibi.</span><span lang="en">Projects that need accounts, payments, bookings or an admin panel, like Psikoloji Vakti.</span></span>
+            <small><span lang="tr">Projeye göre</span><span lang="en">Depends on scope</span></small>
+          </li>
+          <li>
+            <strong><span lang="tr">Yenileme</span><span lang="en">Redesign</span></strong>
+            <span><span lang="tr">Eski ya da yavaş sitenizi baştan tasarlar, hızlandırırım.</span><span lang="en">I redesign an old or slow site and make it fast.</span></span>
+            <small><span lang="tr">1–3 hafta</span><span lang="en">1–3 weeks</span></small>
+          </li>
+        </ul>
+        <ul class="always" aria-label="Her işte">
+          <li><span lang="tr">Telefona uygun</span><span lang="en">Works on phones</span></li>
+          <li><span lang="tr">Hızlı açılır</span><span lang="en">Loads fast</span></li>
+          <li><span lang="tr">Google'a hazır</span><span lang="en">Ready for Google</span></li>
+          <li><span lang="tr">Alan adı ve yayın dahil</span><span lang="en">Domain and launch included</span></li>
+        </ul>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <strong><span lang="tr">Konuşalım</span><span lang="en">We talk</span></strong>
+          <span><span lang="tr">Ne istediğinizi birkaç cümleyle anlatın, size süre ve fiyat söyleyeyim.</span><span lang="en">Tell me what you need in a few sentences, and I'll give you a timeline and a price.</span></span>
+        </li>
+        <li>
+          <strong><span lang="tr">Taslak</span><span lang="en">First draft</span></strong>
+          <span><span lang="tr">İlk taslağı görürsünüz, değişiklikleri birlikte yaparız.</span><span lang="en">You see a first draft and we make changes together.</span></span>
+        </li>
+        <li>
+          <strong><span lang="tr">Yayın</span><span lang="en">Launch</span></strong>
+          <span><span lang="tr">Siteyi alan adınızda yayına alırım, nasıl güncelleyeceğinizi gösteririm.</span><span lang="en">I launch the site on your domain and show you how to update it.</span></span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="iletisim">
+    <div class="wrap">
+      <h2 class="big rv">
+        <span lang="tr"><span class="line"><span>YAZIN,</span></span><span class="line"><span>KONUŞALIM.</span></span></span>
+        <span lang="en"><span class="line"><span>WRITE TO ME.</span></span><span class="line"><span>LET'S TALK.</span></span></span>
+      </h2>
+      <p>
+        <span lang="tr">İşletmenizi ve ne istediğinizi birkaç cümleyle anlatın. Size süre ve fiyatla dönerim.</span>
+        <span lang="en">Tell me about your business and what you need in a few sentences. I'll reply with a timeline and a price.</span>
+      </p>
+      <a class="mail" href="mailto:vistalabs.dev@gmail.com">vistalabs.dev@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Deniz İzol</span>
+    <a href="#"><span lang="tr">Başa dön</span><span lang="en">Back to top</span></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // reveal headlines and images as they scroll into view
+  var items = document.querySelectorAll('.rv, .unveil');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  var hero = document.getElementById('hero');
+  var intro = document.getElementById('intro');
+  var wordEl = document.getElementById('word');
+  var ticker = document.getElementById('ticker');
+  var buttons = document.querySelectorAll('[data-set-lang]');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var copy = {
+    tr: {
+      words: [['KAFE', '#000000', '#FFFFFF'], ['KLİNİK', '#1E3CFF', '#FFFFFF'], ['KUAFÖR', '#FFE600', '#000000'], ['EMLAKÇI', '#FFFFFF', '#000000']],
+      sectors: ['KAFE', 'KLİNİK', 'KUAFÖR', 'EMLAKÇI', 'RESTORAN', 'DİŞ HEKİMİ', 'AVUKAT', 'BUTİK', 'FIRIN', 'SPOR SALONU', 'VETERİNER', 'OTEL'],
+      title: 'Deniz İzol | Web siteleri'
+    },
+    en: {
+      words: [['CAFÉ', '#000000', '#FFFFFF'], ['CLINIC', '#1E3CFF', '#FFFFFF'], ['SALON', '#FFE600', '#000000'], ['REALTOR', '#FFFFFF', '#000000']],
+      sectors: ['CAFÉ', 'CLINIC', 'SALON', 'REALTOR', 'RESTAURANT', 'DENTIST', 'LAWYER', 'BOUTIQUE', 'BAKERY', 'GYM', 'VET', 'HOTEL'],
+      title: 'Deniz İzol | Websites'
+    }
+  };
+  var lang = 'tr';
+
+  function pick() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'tr' || q === 'en') return q;
+    try { var s = localStorage.getItem('lang'); if (s === 'tr' || s === 'en') return s; } catch (e) {}
+    return (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+  }
+
+  function fillTicker() {
+    var items = copy[lang].sectors.concat(copy[lang].sectors);
+    ticker.innerHTML = '';
+    items.forEach(function (t) { var s = document.createElement('span'); s.textContent = t; ticker.appendChild(s); });
+  }
+
+  function setLang(l, save) {
+    lang = l; html.lang = l; html.dataset.lang = l; document.title = copy[l].title;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === l)); });
+    fillTicker();
+    if (save) {
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u);
+    }
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.setLang, true); }); });
+  setLang(pick(), false);
+
+  function showHero() { requestAnimationFrame(function () { hero.classList.add('ready'); }); }
+
+  // ---- intro ----
+  var seen = false;
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+  var forced = new URLSearchParams(location.search).has('intro');
+  if (still || (seen && !forced)) { intro.classList.add('gone'); showHero(); return; }
+
+  var timers = [], finished = false;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function finish() {
+    if (finished) return; finished = true;
+    timers.forEach(clearTimeout);
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    intro.classList.add('done');
+    later(showHero, 250);
+    setTimeout(function () { intro.classList.add('gone'); }, 800);
+  }
+  document.getElementById('skip').addEventListener('click', finish);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') finish(); });
+
+  function render(text) {
+    wordEl.className = 'intro-word';
+    wordEl.innerHTML = '';
+    Array.from(text).forEach(function (ch, i) {
+      var s = document.createElement('span');
+      s.textContent = ch;
+      s.style.transitionDelay = (i * 28) + 'ms';
+      wordEl.appendChild(s);
+    });
+  }
+
+  var words = copy[lang].words, t = 150;
+  words.forEach(function (w, i) {
+    later(function () {
+      intro.style.background = w[1]; intro.style.color = w[2];
+      render(w[0]);
+      void wordEl.offsetWidth;
+      wordEl.classList.add('in');
+    }, t);
+    t += 380 + w[0].length * 28 + 330;
+    if (i < words.length - 1) {
+      later(function () {
+        Array.from(wordEl.children).forEach(function (s, k) { s.style.transitionDelay = (k * 18) + 'ms'; });
+        wordEl.classList.add('out');
+      }, t);
+      t += 320 + w[0].length * 18;
+    }
+  });
+  later(finish, t + 150);
+})();
+</script>
+</body>
+</html>
